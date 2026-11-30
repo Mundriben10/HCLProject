@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import re
 from io import BytesIO
 from pathlib import Path
 from typing import Any
@@ -55,6 +56,14 @@ def load_insights() -> dict[str, Any]:
 def query_insights(question: str) -> dict[str, Any]:
     """Select an available report metric and companies from a user's question."""
     query = question.casefold()
+    mentioned_years = set(re.findall(r"\b20\d{2}\b", query))
+    if mentioned_years and not mentioned_years.issubset({"2025", "2026"}):
+        return {
+            "metric": None,
+            "values": [],
+            "message": "The dashboard data currently covers FY 2025–26 only. I can’t show a comparison for the year you requested.",
+        }
+
     if any(word in query for word in ("margin", "growth", "change", "increase", "decrease")):
         return {
             "metric": None,

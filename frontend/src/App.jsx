@@ -162,7 +162,10 @@ function Insights() {
       ) : data?.values?.length ? (
         <>
           <div className="chart-frame">
-            <img src={`${data.chart_url}&v=${encodeURIComponent(query)}`} alt={`${data.metric} for FY ${data.fiscal_year}`} />
+            <img
+              src={`${API_BASE_URL}${data.chart_url}${data.chart_url.includes('?') ? '&' : '?'}v=${encodeURIComponent(query)}`}
+              alt={`${data.metric} for FY ${data.fiscal_year}`}
+            />
           </div>
           <div className="metric-table-wrap">
             <table className="metric-table">

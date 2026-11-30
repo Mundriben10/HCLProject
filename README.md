@@ -1,2 +1,0 @@
-# HCLProject
-HCL Group Project

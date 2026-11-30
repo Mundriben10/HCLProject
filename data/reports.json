@@ -3,18 +3,18 @@
     "company": "HCLTech",
     "report_title": "HCLTech Annual Report 2025-26",
     "fiscal_year": "2025-26",
-    "path": "data/reports/hcltech-2025-26.pdf"
+    "path": "Evals/docs/HCL-Annual-Report-2025-26.pdf"
   },
   {
     "company": "TCS",
     "report_title": "TCS Annual Report 2025-26",
     "fiscal_year": "2025-26",
-    "path": "data/reports/tcs-2025-26.pdf"
+    "path": "Evals/docs/TCS-annual-report-2025-2026.pdf"
   },
   {
     "company": "Infosys",
     "report_title": "Infosys Annual Report 2025-26",
     "fiscal_year": "2025-26",
-    "path": "data/reports/infosys-2025-26.pdf"
+    "path": "Evals/docs/infosys-ar-26.pdf"
   }
 ]

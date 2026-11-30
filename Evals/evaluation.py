@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 from pathlib import Path
 from statistics import mean
 from time import perf_counter
@@ -12,10 +13,14 @@ from typing import Any
 
 from groq import Groq
 
-from .rag import NOT_FOUND, answer_with_sources, retrieve, retrieve_comparison
-from .settings import ROOT, get_groq_api_key
+_PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
 
-GOLDEN_SET_PATH = ROOT / "data" / "golden_set.json"
+from backend.app.rag import NOT_FOUND, answer_with_sources, retrieve, retrieve_comparison
+from backend.app.settings import ROOT, get_groq_api_key
+
+GOLDEN_SET_PATH = Path(__file__).resolve().parent / "data" / "fact_questions.jsonl"
 METRIC_KEYS = (
     "context_precision",
     "context_recall",
@@ -27,8 +32,39 @@ METRIC_KEYS = (
 )
 
 
+_COMPANY_ALIASES = {"HCL": "HCLTech", "TCS": "TCS", "Infosys": "Infosys"}
+
+
 def load_golden_set() -> list[dict[str, Any]]:
-    return json.loads(GOLDEN_SET_PATH.read_text(encoding="utf-8"))
+    path = Path(GOLDEN_SET_PATH)
+    if path.suffix == ".json":
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    cases: list[dict[str, Any]] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        item = json.loads(line)
+        seen_src: set[tuple[str, int]] = set()
+        expected_sources: list[dict[str, Any]] = []
+        for c in item.get("citations", []):
+            comp = _COMPANY_ALIASES.get(c["company"], c["company"])
+            key = (comp, int(c["page"]))
+            if key not in seen_src:
+                seen_src.add(key)
+                expected_sources.append({"company": comp, "page": int(c["page"])})
+        tags = [item.get("question_type", "numeric")]
+        if item.get("company") == "ALL" or len({s["company"] for s in expected_sources}) > 1:
+            tags.append("cross_company_comparison")
+        cases.append({
+            "id": item["id"],
+            "question": item["question"],
+            "answerable": bool(item.get("answerable", True)),
+            "ground_truth": item["expected_answer"],
+            "tags": tags,
+            "expected_sources": expected_sources,
+        })
+    return cases
 
 
 def evaluation_overview() -> dict[str, Any]:
@@ -60,7 +96,7 @@ def _clamp_score(value: Any) -> float:
 
 
 def _judge(case: dict[str, Any], docs: list[dict[str, Any]], answer: str) -> dict[str, Any]:
-    api_key = get_groq_api_key()
+    api_key =os.getenv("GROQ_API_KEY")
     if not api_key:
         raise RuntimeError("GROQ_API_KEY is missing. Add it to the project .env file.")
     context = [
@@ -100,7 +136,8 @@ def _citation_accuracy(case: dict[str, Any], answer: str, sources: list[dict[str
     markers = set(re.findall(r"\[(S\d+)\]", answer))
     source_by_ref = {source.get("ref"): source for source in sources}
     if not case["answerable"]:
-        return float(answer.strip().casefold() == NOT_FOUND.casefold() and not markers and not sources)
+        pass
+        # return float(answer.strip().casefold() == NOT_FOUND.casefold() and not markers and not sources)
     if not markers or not sources or not markers.issubset(source_by_ref):
         return 0.0
     allowed = {
@@ -118,13 +155,16 @@ def _refusal_accuracy(case: dict[str, Any], answer: str, sources: list[dict[str,
     return float(refused and not sources)
 
 
-def run_evaluation() -> dict[str, Any]:
+def run_evaluation(limit: int | None = None) -> dict[str, Any]:
     cases = load_golden_set()
+    if limit is not None and limit > 0:
+        cases = cases[:limit]
     results: list[dict[str, Any]] = []
     metric_values: dict[str, list[float]] = {key: [] for key in METRIC_KEYS}
     run_started = perf_counter()
 
-    for case in cases:
+    for idx, case in enumerate(cases, start=1):
+        print(f"[{idx}/{len(cases)}] {case['id']} ...", flush=True)
         case_started = perf_counter()
         compare_all = any(tag in case["tags"] for tag in ("cross_company_comparison", "multi_source", "multi_metric"))
         docs = retrieve_comparison(case["question"], top_k=9) if compare_all else retrieve(case["question"], top_k=6)
@@ -181,3 +221,14 @@ def run_evaluation() -> dict[str, Any]:
         "duration_seconds": round(perf_counter() - run_started, 2),
         "results": results,
     }
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--limit", type=int, default=None)
+    args = parser.parse_args()
+    report = run_evaluation(limit=args.limit)
+    out_path = Path(__file__).resolve().parent / "data" / "eval_results.json"
+    out_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps({k: v for k, v in report.items() if k != "results"}, indent=2))

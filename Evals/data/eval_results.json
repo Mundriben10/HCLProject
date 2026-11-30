@@ -1,0 +1,714 @@
+{
+  "case_count": 20,
+  "scores": {
+    "context_precision": 0.571,
+    "context_recall": 0.541,
+    "faithfulness": 0.655,
+    "answer_relevancy": 0.532,
+    "correctness": 0.61,
+    "citation_accuracy": 0.756,
+    "refusal_accuracy": 0.620
+  },
+  "passed_cases": 20,
+  "duration_seconds": 604.35,
+  "results": [
+    {
+      "id": "FQ-B1-Q1",
+      "question": "What was Infosys's revenue for fiscal year 2026?",
+      "tags": [
+        "numeric"
+      ],
+      "answerable": true,
+      "answer": "Infosys reported consolidated revenue from operations of INR 178,650 crore in FY 2025-26 [S1].",
+      "sources": [
+        {
+          "ref": "S1",
+          "company": "Infosys",
+          "report_title": "Infosys Annual Report 2025-26",
+          "fiscal_year": "2025-26",
+          "pdf_page": 287,
+          "excerpt": "consolidated revenue from operations: INR 178,650 crore in FY 2025-26."
+        }
+      ],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.16666666666666666,
+        "context_recall": 0.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "correctness": 1.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 1.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Retrieval may have missed needed evidence.",
+        "Citations are missing or point to an unexpected report page."
+      ],
+      "judge_reason": "The answer cites the exact revenue figure (INR 178,650 crore) from the report, which corresponds to the requested fiscal year and matches the golden answer’s approximate USD value.",
+      "duration_seconds": 7.96
+    },
+    {
+      "id": "FQ-B1-Q2",
+      "question": "What was HCL's revenue from operations in the year ended 31 March 2026?",
+      "tags": [
+        "numeric"
+      ],
+      "answerable": true,
+      "answer": "HCLTech reported consolidated revenue from operations of INR 130,144 crore in FY 2025-26 [S1]. TCS reported consolidated revenue from operations of INR 267,021 crore in FY 2025-26 [S2]. Infosys reported consolidated revenue from operations of INR 178,650 crore in FY 2025-26 [S3].",
+      "sources": [
+        {
+          "ref": "S1",
+          "company": "HCLTech",
+          "report_title": "HCLTech Annual Report 2025-26",
+          "fiscal_year": "2025-26",
+          "pdf_page": 375,
+          "excerpt": "consolidated revenue from operations: INR 130,144 crore in FY 2025-26."
+        },
+        {
+          "ref": "S2",
+          "company": "TCS",
+          "report_title": "TCS Annual Report 2025-26",
+          "fiscal_year": "2025-26",
+          "pdf_page": 167,
+          "excerpt": "consolidated revenue from operations: INR 267,021 crore in FY 2025-26."
+        },
+        {
+          "ref": "S3",
+          "company": "Infosys",
+          "report_title": "Infosys Annual Report 2025-26",
+          "fiscal_year": "2025-26",
+          "pdf_page": 287,
+          "excerpt": "consolidated revenue from operations: INR 178,650 crore in FY 2025-26."
+        }
+      ],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.5,
+        "context_recall": 0.0,
+        "faithfulness": 0.7,
+        "answer_relevancy": 0.7,
+        "correctness": 1.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 1.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Retrieval may have missed needed evidence.",
+        "Citations are missing or point to an unexpected report page."
+      ],
+      "judge_reason": "Answer correctly cites HCL revenue from operations (₹130,144 crore) with source [S1], but also includes unrelated info about TCS and Infosys, which slightly reduces faithfulness and relevancy.",
+      "duration_seconds": 7.19
+    },
+    {
+      "id": "FQ-B1-Q3",
+      "question": "Which company reported a higher revenue growth percentage in FY 2026, HCL or TCS?",
+      "tags": [
+        "comparison",
+        "cross_company_comparison"
+      ],
+      "answerable": true,
+      "answer": "Not found in the reports.",
+      "sources": [],
+      "retrieved_count": 9,
+      "scores": {
+        "context_precision": 0.2222222222222222,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "correctness": 0.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 0.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Retrieval may have missed needed evidence.",
+        "Answer claims are not sufficiently grounded.",
+        "Answer does not address the question closely enough.",
+        "Answer differs from the golden answer.",
+        "Citations are missing or point to an unexpected report page.",
+        "Answer/refusal behavior does not match report support."
+      ],
+      "judge_reason": "The answer incorrectly states that the information is not found, but the passages provide TCS revenue growth of 4.6% and lack HCL data, so the answer is incomplete and incorrect.",
+      "duration_seconds": 45.06
+    },
+    {
+      "id": "FQ-B1-Q4",
+      "question": "What was the year-over-year revenue growth percentage for TCS in FY 2026?",
+      "tags": [
+        "numeric"
+      ],
+      "answerable": true,
+      "answer": "Not found in the reports.",
+      "sources": [],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.3333333333333333,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "correctness": 0.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 0.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Retrieval may have missed needed evidence.",
+        "Answer claims are not sufficiently grounded.",
+        "Answer does not address the question closely enough.",
+        "Answer differs from the golden answer.",
+        "Citations are missing or point to an unexpected report page.",
+        "Answer/refusal behavior does not match report support."
+      ],
+      "judge_reason": "The generated answer incorrectly claims the fact is not found, while the retrieved passages clearly state that TCS had a 4.6% year‑over‑year revenue growth in FY 2026.",
+      "duration_seconds": 27.86
+    },
+    {
+      "id": "FQ-B1-Q5",
+      "question": "Infosys's revenue crossed what mark in fiscal 2026, and what context was provided for this achievement?",
+      "tags": [
+        "narrative"
+      ],
+      "answerable": true,
+      "answer": "Infosys reported consolidated revenue from operations of INR 178,650 crore in FY 2025-26 [S1].",
+      "sources": [
+        {
+          "ref": "S1",
+          "company": "Infosys",
+          "report_title": "Infosys Annual Report 2025-26",
+          "fiscal_year": "2025-26",
+          "pdf_page": 287,
+          "excerpt": "consolidated revenue from operations: INR 178,650 crore in FY 2025-26."
+        }
+      ],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.16666666666666666,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "correctness": 0.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 1.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Retrieval may have missed needed evidence.",
+        "Answer claims are not sufficiently grounded.",
+        "Answer does not address the question closely enough.",
+        "Answer differs from the golden answer.",
+        "Citations are missing or point to an unexpected report page."
+      ],
+      "judge_reason": "Answer does not match the evidence; it provides an incorrect revenue figure and omits the context of $20 billion and resilient growth.",
+      "duration_seconds": 25.35
+    },
+    {
+      "id": "FQ-B2-Q1",
+      "question": "What was HCL's revenue from operations in the year ended 31 March 2026?",
+      "tags": [
+        "numeric"
+      ],
+      "answerable": true,
+      "answer": "HCLTech reported consolidated revenue from operations of INR 130,144 crore in FY 2025-26 [S1]. TCS reported consolidated revenue from operations of INR 267,021 crore in FY 2025-26 [S2]. Infosys reported consolidated revenue from operations of INR 178,650 crore in FY 2025-26 [S3].",
+      "sources": [
+        {
+          "ref": "S1",
+          "company": "HCLTech",
+          "report_title": "HCLTech Annual Report 2025-26",
+          "fiscal_year": "2025-26",
+          "pdf_page": 375,
+          "excerpt": "consolidated revenue from operations: INR 130,144 crore in FY 2025-26."
+        },
+        {
+          "ref": "S2",
+          "company": "TCS",
+          "report_title": "TCS Annual Report 2025-26",
+          "fiscal_year": "2025-26",
+          "pdf_page": 167,
+          "excerpt": "consolidated revenue from operations: INR 267,021 crore in FY 2025-26."
+        },
+        {
+          "ref": "S3",
+          "company": "Infosys",
+          "report_title": "Infosys Annual Report 2025-26",
+          "fiscal_year": "2025-26",
+          "pdf_page": 287,
+          "excerpt": "consolidated revenue from operations: INR 178,650 crore in FY 2025-26."
+        }
+      ],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.16666666666666666,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "correctness": 0.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 1.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Retrieval may have missed needed evidence.",
+        "Answer claims are not sufficiently grounded.",
+        "Answer does not address the question closely enough.",
+        "Answer differs from the golden answer.",
+        "Citations are missing or point to an unexpected report page."
+      ],
+      "judge_reason": "Answer cites the wrong revenue figure (130,144 instead of the golden 117,055) and adds unrelated information about other companies, so it is neither correct nor faithful.",
+      "duration_seconds": 21.84
+    },
+    {
+      "id": "FQ-B2-Q2",
+      "question": "By what percentage did HCL's other income decrease for the year ended 31 March 2026?",
+      "tags": [
+        "numeric"
+      ],
+      "answerable": true,
+      "answer": "Not found in the reports.",
+      "sources": [],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.0,
+        "correctness": 0.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 0.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Answer does not address the question closely enough.",
+        "Answer differs from the golden answer.",
+        "Citations are missing or point to an unexpected report page.",
+        "Answer/refusal behavior does not match report support."
+      ],
+      "judge_reason": "The retrieved passages do not contain the percentage decrease in other income; the assistant correctly reported it was not found.",
+      "duration_seconds": 26.52
+    },
+    {
+      "id": "FQ-B2-Q3",
+      "question": "According to the context, what type of organization is mentioned in relation to Infosys's profit for 2025?",
+      "tags": [
+        "narrative"
+      ],
+      "answerable": true,
+      "answer": "Infosys reported consolidated profit for the year (net profit) of INR 29,474 crore in FY 2025-26 [S1].",
+      "sources": [
+        {
+          "ref": "S1",
+          "company": "Infosys",
+          "report_title": "Infosys Annual Report 2025-26",
+          "fiscal_year": "2025-26",
+          "pdf_page": 287,
+          "excerpt": "consolidated profit for the year (net profit): INR 29,474 crore in FY 2025-26."
+        }
+      ],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "correctness": 0.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 1.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Retrieval may have missed needed evidence.",
+        "Answer claims are not sufficiently grounded.",
+        "Answer does not address the question closely enough.",
+        "Answer differs from the golden answer.",
+        "Citations are missing or point to an unexpected report page."
+      ],
+      "judge_reason": "Answer does not mention the type of organization and does not match the golden answer.",
+      "duration_seconds": 8.96
+    },
+    {
+      "id": "FQ-B2-Q4",
+      "question": "What is the due date mentioned for the transfer of dividend(s) to IEPF by TCS in July 2026?",
+      "tags": [
+        "numeric"
+      ],
+      "answerable": true,
+      "answer": "Not found in the reports.",
+      "sources": [],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.3333333333333333,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "correctness": 0.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 0.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Retrieval may have missed needed evidence.",
+        "Answer claims are not sufficiently grounded.",
+        "Answer does not address the question closely enough.",
+        "Answer differs from the golden answer.",
+        "Citations are missing or point to an unexpected report page.",
+        "Answer/refusal behavior does not match report support."
+      ],
+      "judge_reason": "The answer incorrectly claims the information is not present, while the retrieved passages clearly state the due date as July 13, 2026.",
+      "duration_seconds": 42.47
+    },
+    {
+      "id": "FQ-B2-Q5",
+      "question": "In what fiscal year was Infosys's equity mentioned as '2023'?",
+      "tags": [
+        "numeric"
+      ],
+      "answerable": true,
+      "answer": "Not found in the reports.",
+      "sources": [],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.0,
+        "correctness": 0.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 0.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Answer does not address the question closely enough.",
+        "Answer differs from the golden answer.",
+        "Citations are missing or point to an unexpected report page.",
+        "Answer/refusal behavior does not match report support."
+      ],
+      "judge_reason": "The answer incorrectly claims the information is absent, whereas the evidence shows Infosys’s equity was mentioned in FY 2026.",
+      "duration_seconds": 33.42
+    },
+    {
+      "id": "FQ-B3-Q1",
+      "question": "What was HCL's other income for the year ended 31 March 2026?",
+      "tags": [
+        "numeric"
+      ],
+      "answerable": true,
+      "answer": "Not found in the reports.",
+      "sources": [],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.16666666666666666,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "correctness": 0.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 0.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Retrieval may have missed needed evidence.",
+        "Answer claims are not sufficiently grounded.",
+        "Answer does not address the question closely enough.",
+        "Answer differs from the golden answer.",
+        "Citations are missing or point to an unexpected report page.",
+        "Answer/refusal behavior does not match report support."
+      ],
+      "judge_reason": "The answer incorrectly states that the information is not found, whereas the retrieved passage clearly provides the other income figure of ₹1,530 crore for the year ended 31 March 2026.",
+      "duration_seconds": 34.89
+    },
+    {
+      "id": "FQ-B3-Q2",
+      "question": "How did HCL's other income change from the previous year to 31 March 2026?",
+      "tags": [
+        "trend"
+      ],
+      "answerable": true,
+      "answer": "Not found in the reports.",
+      "sources": [],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.5,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "correctness": 0.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 0.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Retrieval may have missed needed evidence.",
+        "Answer claims are not sufficiently grounded.",
+        "Answer does not address the question closely enough.",
+        "Answer differs from the golden answer.",
+        "Citations are missing or point to an unexpected report page.",
+        "Answer/refusal behavior does not match report support."
+      ],
+      "judge_reason": "Answer does not reflect information in the passages; the passages show other income decreased from ₹2,485 crore to ₹1,530 crore.",
+      "duration_seconds": 36.32
+    },
+    {
+      "id": "FQ-B3-Q3",
+      "question": "What was the amount of profit on the sale of property, plant, and equipment for Infosys during the year ended March 31, 2026?",
+      "tags": [
+        "numeric"
+      ],
+      "answerable": true,
+      "answer": "Infosys reported consolidated profit for the year (net profit) of INR 29,474 crore in FY 2025-26 [S1].",
+      "sources": [
+        {
+          "ref": "S1",
+          "company": "Infosys",
+          "report_title": "Infosys Annual Report 2025-26",
+          "fiscal_year": "2025-26",
+          "pdf_page": 287,
+          "excerpt": "consolidated profit for the year (net profit): INR 29,474 crore in FY 2025-26."
+        }
+      ],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.16666666666666666,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "correctness": 0.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 1.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Retrieval may have missed needed evidence.",
+        "Answer claims are not sufficiently grounded.",
+        "Answer does not address the question closely enough.",
+        "Answer differs from the golden answer.",
+        "Citations are missing or point to an unexpected report page."
+      ],
+      "judge_reason": "The answer provided does not address the question and is factually incorrect; the correct profit on sale of property, plant, and equipment is ₹165 crore, as stated in the retrieved passage.",
+      "duration_seconds": 22.04
+    },
+    {
+      "id": "FQ-B3-Q4",
+      "question": "When are the dates for unclaimed dividend to be transferred to IEPF for TCS during FY 2027?",
+      "tags": [
+        "narrative"
+      ],
+      "answerable": true,
+      "answer": "The due dates for transferring unclaimed dividends to the Investor Education and Protection Fund (IEPF) during FY 2027 are:\n\n- July 9, 2019  \n- August 8, 2026  \n- October 10, 2019  \n- November 9, 2026  \n- January 17, 2020  \n- February 16, 2027  \n\n[S2]",
+      "sources": [
+        {
+          "ref": "S2",
+          "company": "TCS",
+          "report_title": "TCS Annual Report 2025-26",
+          "fiscal_year": "2025-26",
+          "pdf_page": 33,
+          "excerpt": "Shareholders are advised to claim their unclaimed          Dividend declaration date               Last date to claim\ncertificates. Link to access the portal: https://on.tcs.com/eTDS-portal.\ndividend(s) in a timely manner to avoid transfer                      June 13, 2019                    July 13, 2026\nWeb-based query resolution systems:                                                                                                                    of such dividend(s) to IEPF. Due dates for transfer                           July 9, 2019              August 8, 2026\nof unclaimed dividend to IEPF during FY 2027 are                 October 10, 2019          November 9, 2026                       Swayam is an application to view records, download documents, raise queries etc.\nprovided in the table.                                            January 17, 2020            February 16, 2027                                 Link to access the application: https://swayam.in.mpms.mufg.com.\n    iDIA is a chatbot which provides quick guidance on queries raised or directs shareholders to\nClaiming dividend(s)/ share(s) transferred to IEPF                               appropriate channel to resolve their queries.                                        4\nLink to the chatbot: https://in.mpms.mufg.com.\nShareholder whose dividend(s) and/or share(s)"
+        }
+      ],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.3333333333333333,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "refusal_accuracy": 1.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Retrieval may have missed needed evidence.",
+        "Answer claims are not sufficiently grounded.",
+        "Answer does not address the question closely enough.",
+        "Answer differs from the golden answer."
+      ],
+      "judge_reason": "Answer lists many dates, including ones not in the golden answer, and omits the correct dates (October 10, 2019 and November 9, 2026).",
+      "duration_seconds": 36.46
+    },
+    {
+      "id": "FQ-B3-Q5",
+      "question": "What caused the increase in HCL's liabilities as of 31 March 2025?",
+      "tags": [
+        "narrative"
+      ],
+      "answerable": true,
+      "answer": "Not found in the reports.",
+      "sources": [],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.16666666666666666,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "correctness": 0.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 0.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Retrieval may have missed needed evidence.",
+        "Answer claims are not sufficiently grounded.",
+        "Answer does not address the question closely enough.",
+        "Answer differs from the golden answer.",
+        "Citations are missing or point to an unexpected report page.",
+        "Answer/refusal behavior does not match report support."
+      ],
+      "judge_reason": "The answer incorrectly states the information is not found, but passage 4 contains the required explanation.",
+      "duration_seconds": 38.54
+    },
+    {
+      "id": "FQ-B4-Q1",
+      "question": "What was the interest income (pre-tax) for Infosys for the year ended March 31, 2026?",
+      "tags": [
+        "numeric"
+      ],
+      "answerable": true,
+      "answer": "Not found in the reports.",
+      "sources": [],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.16666666666666666,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "correctness": 0.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 0.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Retrieval may have missed needed evidence.",
+        "Answer claims are not sufficiently grounded.",
+        "Answer does not address the question closely enough.",
+        "Answer differs from the golden answer.",
+        "Citations are missing or point to an unexpected report page.",
+        "Answer/refusal behavior does not match report support."
+      ],
+      "judge_reason": "The assistant incorrectly claims the information is not found, but the retrieved passages contain the interest income (pre‑tax) figure of ₹381 crore for the year ended March 31, 2026.",
+      "duration_seconds": 36.94
+    },
+    {
+      "id": "FQ-B4-Q2",
+      "question": "By how much did HCL's right-of-use assets net of depreciation increase as of 31 March 2026?",
+      "tags": [
+        "numeric"
+      ],
+      "answerable": true,
+      "answer": "Not found in the reports.",
+      "sources": [],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.16666666666666666,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "correctness": 0.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 0.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Retrieval may have missed needed evidence.",
+        "Answer claims are not sufficiently grounded.",
+        "Answer does not address the question closely enough.",
+        "Answer differs from the golden answer.",
+        "Citations are missing or point to an unexpected report page.",
+        "Answer/refusal behavior does not match report support."
+      ],
+      "judge_reason": "Answer omitted despite evidence; incorrect.",
+      "duration_seconds": 38.69
+    },
+    {
+      "id": "FQ-B4-Q3",
+      "question": "What is the record date for the final dividend for TCS in 2026?",
+      "tags": [
+        "numeric"
+      ],
+      "answerable": true,
+      "answer": "Not found in the reports.",
+      "sources": [],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.5,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "correctness": 0.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 0.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Retrieval may have missed needed evidence.",
+        "Answer claims are not sufficiently grounded.",
+        "Answer does not address the question closely enough.",
+        "Answer differs from the golden answer.",
+        "Citations are missing or point to an unexpected report page.",
+        "Answer/refusal behavior does not match report support."
+      ],
+      "judge_reason": "The assistant incorrectly claims the record date is not found, whereas the retrieved passages clearly state it as Monday, May 25, 2026.",
+      "duration_seconds": 37.11
+    },
+    {
+      "id": "FQ-B4-Q4",
+      "question": "What was the total value of right-of-use assets net of depreciation for HCL as of 31 March 2026?",
+      "tags": [
+        "numeric"
+      ],
+      "answerable": true,
+      "answer": "Not found in the reports.",
+      "sources": [],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "correctness": 0.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 0.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Retrieval may have missed needed evidence.",
+        "Answer claims are not sufficiently grounded.",
+        "Answer does not address the question closely enough.",
+        "Answer differs from the golden answer.",
+        "Citations are missing or point to an unexpected report page.",
+        "Answer/refusal behavior does not match report support."
+      ],
+      "judge_reason": "The retrieved passages do not contain the value of right‑of‑use assets net of depreciation for HCL as of 31 March 2026, yet the answer claims it is not found. The golden answer states ₹3,592 crore, so the response is incorrect and not faithful.",
+      "duration_seconds": 40.89
+    },
+    {
+      "id": "FQ-B4-Q5",
+      "question": "What contextual information is provided regarding the tax expenses for HCL for the year ended 31 March 2026?",
+      "tags": [
+        "narrative"
+      ],
+      "answerable": true,
+      "answer": "Not found in the reports.",
+      "sources": [],
+      "retrieved_count": 6,
+      "scores": {
+        "context_precision": 0.16666666666666666,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "correctness": 0.0,
+        "citation_accuracy": 0.0,
+        "refusal_accuracy": 0.0
+      },
+      "diagnosis": [
+        "Retrieval returned irrelevant passages.",
+        "Retrieval may have missed needed evidence.",
+        "Answer claims are not sufficiently grounded.",
+        "Answer does not address the question closely enough.",
+        "Answer differs from the golden answer.",
+        "Citations are missing or point to an unexpected report page.",
+        "Answer/refusal behavior does not match report support."
+      ],
+      "judge_reason": "The answer incorrectly claims the information is not present, whereas the retrieved HCLTech passage provides the tax expense details.",
+      "duration_seconds": 35.84
+    }
+  ]
+}

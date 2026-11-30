@@ -8,11 +8,14 @@ from pathlib import Path
 from dotenv import dotenv_values, load_dotenv
 
 ROOT = Path(__file__).resolve().parents[2]
+APP_DIR = Path(__file__).resolve().parent
+load_dotenv(APP_DIR / ".env")
 load_dotenv(ROOT / ".env")
 
 
 def get_groq_api_key() -> str | None:
-    """Read the project's key, falling back to the workspace-level .env."""
+    """Read the project's key, falling back to app-level and workspace-level .env."""
+    load_dotenv(APP_DIR / ".env")
     load_dotenv(ROOT / ".env")
     key = os.getenv("GROQ_API_KEY")
     if key:

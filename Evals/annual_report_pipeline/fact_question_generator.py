@@ -137,6 +137,8 @@ RULES:
 6. Keep units explicit (₹ crore, %, count, etc.) in answers.
 7. Include the fiscal period in answers when available.
 8. For comparison questions, cite facts from ALL companies being compared.
+9. NEVER mention internal fact_id strings inside the 'question' or
+   'expected_answer' text; write natural human-readable questions and answers.
 
 Return ONLY a JSON object: {"questions": [...]}
 """
@@ -176,6 +178,23 @@ def build_fact_prompt(facts_batch: list[dict[str, Any]]) -> str:
 # Gemini client (reused from question_generator, but with system prompt)
 # ---------------------------------------------------------------------------
 
+def _load_env_key(key_name: str) -> str | None:
+    """Read key_name from os.environ, falling back to a local .env file."""
+    value = os.environ.get(key_name)
+    if value:
+        return value
+    env_path = Path(".env")
+    if env_path.is_file():
+        for line in env_path.read_text(encoding="utf-8").splitlines():
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#") or "=" not in stripped:
+                continue
+            k, v = stripped.split("=", 1)
+            if k.strip() == key_name:
+                return v.strip().strip('"').strip("'")
+    return None
+
+
 class GeminiFactClient:
     """Minimal Gemini API client that sends system + user prompts."""
 
@@ -186,9 +205,9 @@ class GeminiFactClient:
         timeout_seconds: int = 120,
         max_retries: int = 3,
     ) -> None:
-        self.api_key = api_key or os.environ.get("GEMINI_API_KEY")
+        self.api_key = api_key or _load_env_key("GEMINI_API_KEY")
         if not self.api_key:
-            raise ValueError("Set the GEMINI_API_KEY environment variable")
+            raise ValueError("Set the GEMINI_API_KEY environment variable or add it to .env")
         self.model = model
         self.timeout_seconds = timeout_seconds
         self.max_retries = max_retries
@@ -200,12 +219,15 @@ class GeminiFactClient:
             "https://generativelanguage.googleapis.com/v1beta/models/"
             f"{model}:generateContent?{query}"
         )
+        gen_config: dict[str, Any] = {"responseMimeType": "application/json"}
+        if "2.5" in self.model:
+            gen_config["thinkingConfig"] = {"thinkingBudget": 0}
         body = json.dumps({
             "system_instruction": {
                 "parts": [{"text": system_prompt}],
             },
             "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json"},
+            "generationConfig": gen_config,
         }).encode("utf-8")
         request = urllib.request.Request(
             url,
@@ -398,39 +420,47 @@ def generate_questions_from_facts(
     batches = list(batch_facts(filtered, batch_size))
     print(f"Created {len(batches)} batches (batch_size={batch_size})")
 
-    # 3. Call Gemini per batch
+    # 3. Call Gemini per batch (concurrently with ThreadPoolExecutor)
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
     client = GeminiFactClient(api_key=api_key, model=model)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     all_questions: list[dict[str, Any]] = []
+    batch_results: dict[int, list[dict[str, Any]]] = {}
+
+    def _run_batch(bi: int, batch: list[dict[str, Any]]) -> tuple[int, list[dict[str, Any]]]:
+        companies_in_batch = sorted({f["company"] for f in batch})
+        metrics_in_batch = sorted({f["metric"] for f in batch})
+        print(
+            f"Starting Batch {bi}/{len(batches)}: "
+            f"{len(batch)} facts, companies={companies_in_batch}, "
+            f"metrics={metrics_in_batch}",
+            flush=True,
+        )
+        prompt = build_fact_prompt(batch)
+        response_text = client.generate(_SYSTEM_PROMPT, prompt)
+        questions = normalize_fact_questions(response_text, batch, bi)
+        print(f"  Batch {bi}/{len(batches)} -> {len(questions)} questions generated", flush=True)
+        return bi, questions
+
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        futures = {
+            executor.submit(_run_batch, bi, batch): bi
+            for bi, batch in enumerate(batches, start=1)
+        }
+        for future in as_completed(futures):
+            bi = futures[future]
+            try:
+                _, questions = future.result()
+                batch_results[bi] = questions
+            except Exception as exc:
+                print(f"  ERROR in batch {bi}: {exc}", flush=True)
 
     with output_path.open("w", encoding="utf-8", newline="\n") as out:
-        for bi, batch in enumerate(batches, start=1):
-            companies_in_batch = sorted({f["company"] for f in batch})
-            metrics_in_batch = sorted({f["metric"] for f in batch})
-            print(
-                f"\nBatch {bi}/{len(batches)}: "
-                f"{len(batch)} facts, "
-                f"companies={companies_in_batch}, "
-                f"metrics={metrics_in_batch}"
-            )
-
-            prompt = build_fact_prompt(batch)
-            try:
-                response_text = client.generate(_SYSTEM_PROMPT, prompt)
-                questions = normalize_fact_questions(response_text, batch, bi)
-                for q in questions:
-                    out.write(json.dumps(q, ensure_ascii=False) + "\n")
-                    all_questions.append(q)
-                print(f"  -> {len(questions)} questions generated")
-            except Exception as exc:
-                print(f"  ERROR in batch {bi}: {exc}")
-                continue
-
-            out.flush()
-
-            # Small delay to respect rate limits
-            if bi < len(batches):
-                time.sleep(1)
+        for bi in sorted(batch_results):
+            for q in batch_results[bi]:
+                out.write(json.dumps(q, ensure_ascii=False) + "\n")
+                all_questions.append(q)
 
     print(f"\nTotal: {len(all_questions)} questions written to {output_path}")
 

@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.qdrant/
+node_modules/
+dist/
+data/reports/*.pdf
+data/index/

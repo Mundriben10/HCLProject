@@ -1,5 +1,7 @@
 ﻿import { useEffect, useState } from 'react';
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+
 const tabs = [
   { id: 'ask', label: 'Ask Reports' },
   { id: 'insights', label: 'Insights' },
@@ -19,7 +21,7 @@ function AskReports() {
     setAnswer(null);
     setError('');
     try {
-      const response = await fetch('/api/ask', {
+      const response = await fetch(`${API_BASE_URL}/api/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: question.trim() }),
@@ -99,7 +101,7 @@ function Insights() {
     setError('');
     setData(null);
     try {
-      const response = await fetch('/api/insights/query', {
+      const response = await fetch(`${API_BASE_URL}/api/insights/query`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: query.trim() }),
@@ -200,7 +202,7 @@ function Evaluation() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    fetch('/api/evaluation/overview')
+    fetch(`${API_BASE_URL}/api/evaluation/overview`)
       .then(async (response) => {
         const body = await response.json();
         if (!response.ok) throw new Error(body.detail || 'Could not load the evaluation set.');
@@ -215,7 +217,7 @@ function Evaluation() {
     setError('');
     setResult(null);
     try {
-      const response = await fetch('/api/evaluation/run', { method: 'POST' });
+      const response = await fetch(`${API_BASE_URL}/api/evaluation/run`, { method: 'POST' });
       const body = await response.json();
       if (!response.ok) throw new Error(body.detail || 'Evaluation could not complete.');
       setResult(body);
